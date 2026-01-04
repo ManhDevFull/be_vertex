@@ -1,0 +1,10 @@
+# Ignore build artifacts across services
+**/bin/
+**/obj/
+.env.runtime
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.db
+*.cache

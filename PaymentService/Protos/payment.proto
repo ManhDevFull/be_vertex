@@ -1,0 +1,54 @@
+syntax = "proto3";
+option csharp_namespace = "Payment.Grpc";
+
+package payment;
+
+message CreatePaymentRequest {
+  string orderId = 1;
+  int32 accountId = 2;
+  int64 amount = 3; // Amount in VND
+  string orderInfo = 4; // Order description
+  string returnUrl = 5; // Frontend callback URL
+  repeated int32 selectedCartIds = 6;
+  int32 addressId = 7;
+  string paymentMethod = 8; // momo | vnpay
+}
+
+message CreatePaymentResponse {
+  bool success = 1;
+  string paymentUrl = 2; // URL to redirect user to payment page
+  string qrCode = 3; // QR code data (if available)
+  string requestId = 4; // Request ID for tracking
+  string message = 5;
+}
+
+message GetPaymentStatusRequest {
+  string orderId = 1;
+}
+
+message PaymentStatusResponse {
+  string orderId = 1;
+  string status = 2; // PENDING, SUCCESS, FAILED, CANCELLED
+  string momoTransactionId = 3; // Empty if not available
+  string responseCode = 4; // Empty if not available
+  string message = 5; // Empty if not available
+  int64 amount = 6;
+}
+
+message ConfirmPaymentRequest {
+  string orderId = 1;
+}
+
+message ConfirmPaymentResponse {
+  bool success = 1;
+  string message = 2;
+  string status = 3;
+  bool orderCreated = 4;
+}
+
+service PaymentRpc {
+  rpc CreatePayment(CreatePaymentRequest) returns (CreatePaymentResponse);
+  rpc GetPaymentStatus(GetPaymentStatusRequest) returns (PaymentStatusResponse);
+  rpc ConfirmPayment(ConfirmPaymentRequest) returns (ConfirmPaymentResponse);
+}
+

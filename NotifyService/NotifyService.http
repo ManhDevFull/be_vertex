@@ -1,0 +1,6 @@
+@NotifyService_HostAddress = http://localhost:5161
+
+### Kiem tra worker
+GET {{NotifyService_HostAddress}}/health
+
+### Worker chi tu dong doc Redis queue (queue:orders), khong co API nhan don

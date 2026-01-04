@@ -1,0 +1,23 @@
+syntax = "proto3";
+option csharp_namespace = "Ecommerce.Ordering.Grpc";
+
+package order;
+
+message CreateOrderFromPaymentRequest {
+  string orderId = 1;
+  int32 accountId = 2;
+  int32 addressId = 3;
+  string paymentMethod = 4;
+  bool clearCart = 5;
+  repeated int32 selectedCartIds = 6;
+}
+
+message CreateOrderFromPaymentResponse {
+  bool success = 1;
+  string message = 2;
+  int32 orderId = 3;
+}
+
+service OrderRpc {
+  rpc CreateOrderFromPayment(CreateOrderFromPaymentRequest) returns (CreateOrderFromPaymentResponse);
+}
